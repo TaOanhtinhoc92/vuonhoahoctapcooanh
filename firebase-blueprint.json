@@ -1,0 +1,130 @@
+{
+  "entities": {
+    "Class": {
+      "title": "Class",
+      "description": "A school class entity",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "grade": { "type": "number" },
+        "academicYear": { "type": "string" }
+      },
+      "required": ["id", "name", "grade", "academicYear"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "Student in the school",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "classId": { "type": "string" },
+        "grade": { "type": "number" },
+        "password": { "type": "string" },
+        "flowerColor": { "type": "string" }
+      },
+      "required": ["id", "name", "classId", "grade"]
+    },
+    "Lesson": {
+      "title": "Lesson",
+      "description": "Weekly lesson and quiz plan",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "week": { "type": "number" },
+        "grade": { "type": "number" },
+        "subject": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "isTaught": { "type": "boolean" },
+        "questions": { "type": "array" },
+        "quizConfig": { "type": "object" }
+      },
+      "required": ["id", "week", "grade", "subject", "title"]
+    },
+    "Submission": {
+      "title": "Submission",
+      "description": "Student quiz submission",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "classId": { "type": "string" },
+        "className": { "type": "string" },
+        "lessonId": { "type": "string" },
+        "week": { "type": "number" },
+        "grade": { "type": "number" },
+        "subject": { "type": "string" },
+        "lessonTitle": { "type": "string" },
+        "score": { "type": "number" },
+        "isPassed": { "type": "boolean" },
+        "flowerStageResult": { "type": "number" },
+        "submittedAt": { "type": "string" },
+        "teacherNote": { "type": "string" },
+        "teacherEvaluationTag": { "type": "string" },
+        "isExcused": { "type": "boolean" }
+      },
+      "required": ["id", "studentId", "studentName", "classId", "week", "score", "flowerStageResult", "submittedAt"]
+    },
+    "PeriodicEvaluation": {
+      "title": "PeriodicEvaluation",
+      "description": "Teacher periodic evaluation record according to Circular 27",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "classId": { "type": "string" },
+        "className": { "type": "string" },
+        "grade": { "type": "number" },
+        "academicYear": { "type": "string" },
+        "subject": { "type": "string" },
+        "period": { "type": "string" },
+        "rating": { "type": "string" },
+        "teacherComment": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "studentId", "studentName", "classId", "academicYear", "subject", "period", "rating"]
+    },
+    "SystemSetting": {
+      "title": "SystemSetting",
+      "description": "System settings such as academic years and school info",
+      "type": "object",
+      "properties": {
+        "schoolName": { "type": "string" },
+        "academicYear": { "type": "string" },
+        "academicYears": { "type": "array" },
+        "teacherPasswordHash": { "type": "string" }
+      },
+      "required": ["schoolName", "academicYear"]
+    }
+  },
+  "firestore": {
+    "/classes/{classId}": {
+      "schema": "Class",
+      "description": "Collection of school classes"
+    },
+    "/students/{studentId}": {
+      "schema": "Student",
+      "description": "Collection of students"
+    },
+    "/lessons/{lessonId}": {
+      "schema": "Lesson",
+      "description": "Weekly curriculum lessons and quizzes"
+    },
+    "/submissions/{submissionId}": {
+      "schema": "Submission",
+      "description": "Quiz submissions from students on various computers"
+    },
+    "/periodicEvaluations/{evalId}": {
+      "schema": "PeriodicEvaluation",
+      "description": "Teacher periodic evaluations"
+    },
+    "/systemSettings/{settingId}": {
+      "schema": "SystemSetting",
+      "description": "Global school settings and academic years"
+    }
+  }
+}

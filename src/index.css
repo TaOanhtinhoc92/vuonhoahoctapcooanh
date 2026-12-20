@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@keyframes float-drift {
+  0% {
+    transform: translateX(-10vw);
+  }
+  100% {
+    transform: translateX(110vw);
+  }
+}
+
+@keyframes float-drift-reverse {
+  0% {
+    transform: translateX(110vw);
+  }
+  100% {
+    transform: translateX(-20vw);
+  }
+}
+
+@keyframes butterfly-flutter {
+  0%, 100% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  25% {
+    transform: translate(30px, -20px) rotate(10deg) scale(1.05);
+  }
+  50% {
+    transform: translate(15px, -45px) rotate(-8deg) scale(0.95);
+  }
+  75% {
+    transform: translate(-20px, -15px) rotate(6deg) scale(1.02);
+  }
+}
+
+@keyframes butterfly-flutter-reverse {
+  0%, 100% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  25% {
+    transform: translate(-30px, 20px) rotate(-10deg) scale(0.95);
+  }
+  50% {
+    transform: translate(-15px, -35px) rotate(8deg) scale(1.05);
+  }
+  75% {
+    transform: translate(25px, -10px) rotate(-5deg) scale(1);
+  }
+}
+
+@keyframes petal-fall {
+  0% {
+    transform: translateY(-50px) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.6;
+  }
+  85% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(105vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes gentle-sway {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(2.5deg);
+  }
+}

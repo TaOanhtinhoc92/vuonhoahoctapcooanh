@@ -1,0 +1,6 @@
+{
+  "name": "Vườn Hoa Học Tập – Cô Oanh Tin Học",
+  "description": "Ứng dụng làm bài tập trắc nghiệm và theo dõi tiến trình học tập 35 tuần môn Tin học và Công nghệ trường Tiểu học Chi Lăng.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

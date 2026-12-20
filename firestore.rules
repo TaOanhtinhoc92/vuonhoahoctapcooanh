@@ -1,0 +1,44 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Classes collection
+    match /classes/{classId} {
+      allow read, write: if true;
+    }
+
+    // Students collection
+    match /students/{studentId} {
+      allow read, write: if true;
+    }
+
+    // Lessons & Quizzes
+    match /lessons/{lessonId} {
+      allow read, write: if true;
+    }
+
+    // Submissions from any student computer
+    match /submissions/{submissionId} {
+      allow read, write: if true;
+    }
+
+    // Periodic Evaluations
+    match /periodicEvaluations/{evalId} {
+      allow read, write: if true;
+    }
+
+    // System Settings & Academic Years
+    match /systemSettings/{settingId} {
+      allow read, write: if true;
+    }
+
+    // Connection test document
+    match /test/connection {
+      allow read, write: if true;
+    }
+  }
+}
